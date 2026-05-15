@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday, Sayang 🎂</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Nunito:wght@300;400;600;700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <!-- ========== LOADING SCREEN ========== -->
+  <div id="loading-screen">
+    <div class="loading-content">
+      <div class="loading-hearts">
+        <span>💕</span><span>🎂</span><span>💕</span>
+      </div>
+      <p>Sedang menyiapkan kejutan...</p>
+      <div class="loading-bar">
+        <div class="loading-fill"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========== FLOATING PARTICLES ========== -->
+  <div id="particles-container"></div>
+
+  <!-- ========== MUSIC PLAYER ========== -->
+  <div id="music-player">
+    <button id="music-btn" onclick="toggleMusic()" title="Play/Pause Music">
+      <span id="music-icon">🎵</span>
+    </button>
+    <span id="music-label">Play Musik</span>
+  </div>
+
+  <!-- ========== HERO SECTION ========== -->
+  <section id="hero">
+    <div class="hero-overlay"></div>
+    <img src="img/hearts_bg.png" alt="hearts" class="hero-bg-img" />
+    <div class="hero-content">
+      <div class="envelope-animation" id="envelope-wrap">
+        <div class="envelope" id="envelope" onclick="openEnvelope()">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <p>💌 Klik untuk membuka</p>
+          </div>
+        </div>
+        <div class="letter" id="letter">
+          <!-- <p class="letter-line">Untuk kamu, satu-satunya...</p> -->
+          <h1 class="letter-title">Selamat Ulang Tahun</h1>
+          <h2 class="letter-name" id="typed-name"></h2>
+          <p class="letter-desc">Walaupun lagi jauhan, doa aku selalu buat kamu 💓</p>
+          <button class="btn-explore" onclick="scrollToNext()">Lihat Pesan ↓</button>
+        </div>
+      </div>
+    </div>
+    <div class="scroll-indicator">↓</div>
+  </section>
+
+  <!-- ========== BIRTHDAY WISH SECTION ========== -->
+  <section id="wish-section">
+    <div class="wish-container">
+      <div class="wish-left">
+        <img src="img/hbd.jpeg" alt="Birthday Cake" class="cake-img float-anim" />
+      </div>
+      <div class="wish-right">
+        <span class="section-badge">💌 Pesan Dari Aku</span>
+        <h2 class="section-title">Di Hari Spesial Ini</h2>
+        <div class="wish-cards">
+          <div class="wish-card" data-delay="0" style="display: block; padding: 30px;">
+            <p style="margin-bottom: 15px;">Selamat ulang tahun, sayangggg!</p>
+            <p style="margin-bottom: 15px;">Pertama-tama, aku mau ucapin selamat menginjak kepala dua, sayang…<br>Aku
+              berharap, di umur kamu yang sekarang ini, semua harapan yang kamu inginkan bisa tercapai, mimpi yang kamu
+              dambakan bisa terwujud, kesehatan yang kamu jaga selalu terjaga, dan kebahagiaan yang kamu cari maupun
+              yang sudah kamu miliki akan selalu ada untuk kamu.</p>
+            <p style="margin-bottom: 15px;">Aku pengen banget nemenin kamu di hari spesial ini dan merayakannya bareng
+              kamu, tapi keadaan belum memungkinkan untuk itu… Aku harap perayaan kecil-kecilan yang aku buat ini bisa
+              bikin senyum di wajah cantik kamu.</p>
+            <p style="margin-bottom: 25px;">Terima kasih banyak karena sudah bertahan dan melewati semua fluktuasi
+              kehidupan dengan kondisi kamu yang sekarang. Banyak hal yang mungkin aku nggak tahu, dan kamu lewatin
+              semuanya sendiri… but look how far you’ve come. Aku bangga banget sama semua yang udah kamu lalui.</p>
+            <p style="color: var(--rose); font-family: var(--font-script); font-size: 1.8rem; line-height: 1.2;">Love
+              you,<br>Raihan.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LDR SECTION ========== -->
+  <section id="ldr-section">
+    <div class="ldr-inner">
+      <img src="img/fotober2.jpeg" alt="LDR Love" class="ldr-img float-anim" />
+      <div class="ldr-text">
+        <span class="section-badge">💫 Tentang Kita</span>
+        <h2 class="section-title">Aku Mau Bilang</h2>
+        <p class="ldr-quote">"Distance means so little when someone means so much."</p>
+        <div class="ldr-promises">
+          <div class="promise-item">
+            <span>📞</span>
+            <p>Ngobrol sama kamu jadi bagian favorit aku si tiap malem</p>
+          </div>
+          <div class="promise-item">
+            <span>⭐</span>
+            <p>Walaupun beda kota, dengan kita telfonan tiap malem aku ngerasa ada kamu di deket aku</p>
+          </div>
+          <div class="promise-item">
+            <span>🗓️</span>
+            <p>Tiap hari berlalu, makin deket waktu kita buat ketemu lagi</p>
+          </div>
+          <div class="promise-item">
+            <span>💪</span>
+            <p>Jarak cuma angka, bukan penghalang buat kita</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PHOTO GALLERY ========== -->
+  <section id="gallery-section">
+    <div class="gallery-header">
+      <span class="section-badge">📸 Foto Kamu</span>
+      <h2 class="section-title">Ada Banyak Cerita di Setiap Foto</h2>
+      <p class="section-sub">Momen-momen random yang selalu aku kangenin ❤️</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item" onclick="openLightbox('img/foto1.jpeg', 1)"><img src="img/foto1.jpeg"
+          alt="Kenangan 1" />
+        <div class="gallery-overlay"><span>❤️</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('img/foto2.jpeg', 2)"><img src="img/foto2.jpeg"
+          alt="Kenangan 2" />
+        <div class="gallery-overlay"><span>❤️</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('img/foto3.jpeg', 3)"><img src="img/foto3.jpeg"
+          alt="Kenangan 3" />
+        <div class="gallery-overlay"><span>❤️</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('img/foto4.jpeg', 4)"><img src="img/foto4.jpeg"
+          alt="Kenangan 4" />
+        <div class="gallery-overlay"><span>❤️</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('img/foto5.jpeg', 5)"><img src="img/foto5.jpeg"
+          alt="Kenangan 5" />
+        <div class="gallery-overlay"><span>❤️</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('img/foto6.jpeg', 6)"><img src="img/foto6.jpeg"
+          alt="Kenangan 6" />
+        <div class="gallery-overlay"><span>❤️</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('img/foto7.jpeg', 7)"><img src="img/foto7.jpeg"
+          alt="Kenangan 7" />
+        <div class="gallery-overlay"><span>❤️</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('img/foto8.jpeg', 8)"><img src="img/foto8.jpeg"
+          alt="Kenangan 8" />
+        <div class="gallery-overlay"><span>❤️</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('img/foto9.jpeg', 9)"><img src="img/foto9.jpeg"
+          alt="Kenangan 9" />
+        <div class="gallery-overlay"><span>❤️</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('img/foto10.jpeg', 10)"><img src="img/foto10.jpeg"
+          alt="Kenangan 10" />
+        <div class="gallery-overlay"><span>❤️</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('img/foto11.jpeg', 11)"><img src="img/foto11.jpeg"
+          alt="Kenangan 11" />
+        <div class="gallery-overlay"><span>❤️</span></div>
+      </div>
+      <div class="gallery-item" onclick="openLightbox('img/foto12.jpeg', 12)"><img src="img/foto12.jpeg"
+          alt="Kenangan 12" />
+        <div class="gallery-overlay"><span>❤️</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== LIGHTBOX ========== -->
+  <div id="lightbox" onclick="closeLightboxOutside(event)">
+    <button class="lightbox-close" onclick="closeLightbox()">✕</button>
+    <button class="lightbox-prev" onclick="changeLightbox(-1)">‹</button>
+    <div class="lightbox-content">
+      <img id="lightbox-img" src="" alt="" />
+      <p id="lightbox-caption"></p>
+    </div>
+    <button class="lightbox-next" onclick="changeLightbox(1)">›</button>
+  </div>
+
+  <!-- ========== BIRTHDAY COUNTDOWN ========== -->
+  <section id="countdown-section">
+    <div class="countdown-inner">
+      <span class="section-badge">🎂 Hari Spesial</span>
+      <h2 class="section-title">Udah Berapa Lama Kita Bareng?</h2>
+      <div class="counter-grid">
+        <div class="counter-box">
+          <span id="days-count" class="counter-num">0</span>
+          <span class="counter-label">Hari</span>
+        </div>
+        <div class="counter-box">
+          <span id="hours-count" class="counter-num">0</span>
+          <span class="counter-label">Jam</span>
+        </div>
+        <div class="counter-box">
+          <span id="mins-count" class="counter-num">0</span>
+          <span class="counter-label">Menit</span>
+        </div>
+        <div class="counter-box">
+          <span id="secs-count" class="counter-num">0</span>
+          <span class="counter-label">Detik</span>
+        </div>
+      </div>
+      <p class="countdown-sub">Setiap detiknya berharga karena ada kamu 💓</p>
+    </div>
+  </section>
+
+  <!-- ========== REASONS SECTION ========== -->
+  <!-- <section id="reasons-section">
+    <div class="reasons-header">
+      <span class="section-badge">💗 Kenapa Aku Sayang Kamu</span>
+      <h2 class="section-title">Nggak Ada Habisnya</h2>
+    </div>
+    <div class="reasons-grid">
+      <div class="reason-card">
+        <span class="reason-num">01</span>
+        <span class="reason-icon">😊</span>
+        <p>Senyum kamu yang selalu sukses bikin bad mood aku ilang</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-num">02</span>
+        <span class="reason-icon">💬</span>
+        <p>Cara kamu cerita hal-hal random yang bikin aku makin sayang</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-num">03</span>
+        <span class="reason-icon">🌟</span>
+        <p>Kamu tetep bisa bikin aku ngerasa spesial walaupun kita jauhan</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-num">04</span>
+        <span class="reason-icon">🤗</span>
+        <p>Perhatian kecil dari kamu yang selalu bikin aku seneng tiap hari</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-num">05</span>
+        <span class="reason-icon">🌹</span>
+        <p>Kamu itu tempat pulangnya aku</p>
+      </div>
+      <div class="reason-card">
+        <span class="reason-num">06</span>
+        <span class="reason-icon">✨</span>
+        <p>Karena kamu adalah kamu, dengan semua kurang dan lebihnya</p>
+      </div>
+    </div>
+  </section> -->
+
+  <!-- ========== CLOSING SECTION ========== -->
+  <section id="closing-section">
+    <div class="closing-inner">
+      <div class="fireworks-container" id="fireworks"></div>
+      <div class="cake-candles">
+        <div class="candle" id="candle1">
+          <div class="flame"></div>
+        </div>
+        <div class="candle" id="candle2">
+          <div class="flame"></div>
+        </div>
+        <div class="candle" id="candle3">
+          <div class="flame"></div>
+        </div>
+      </div>
+      <h2 class="closing-title">Happy Birthday, Sayang! 🎂</h2>
+      <p class="closing-sub">Semoga semua doa kamu terkabul, selalu hepi, dan semoga kita cepet ketemu ya! 💕</p>
+      <p class="closing-sign">Love you endlessly, ❤️</p>
+      <button class="btn-confetti" onclick="launchConfetti()">🎉 Tiup Lilin & Rayakan!</button>
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+
+</html>
